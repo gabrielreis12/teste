@@ -1,0 +1,15 @@
+# Ignore os caches
+_pycache_/
+.mypy_cache/
+venv/
+.venv/
+env/
+.env
+bfd_venv/
+.env.example/
+**/migrations/_pycache_/
+
+# Ignore os arquivos de DB
+*.sqlite3
+*.db
+*.sqlite

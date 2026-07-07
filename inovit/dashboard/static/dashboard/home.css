@@ -1,0 +1,38 @@
+body{
+    background:#f5f6fa;
+}
+
+h2,h3,h4,h5{
+    color:#222;
+}
+
+.card{
+
+    border:none;
+
+    border-radius:15px;
+
+    box-shadow:0 0 12px rgba(0,0,0,.08);
+
+}
+
+.card-header{
+
+    background:white;
+
+    font-weight:bold;
+
+}
+
+.table th{
+
+    background:#f8f9fa;
+
+}
+
+.progress{
+
+    height:10px;
+
+}
+

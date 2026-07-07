@@ -1,0 +1,86 @@
+<!doctype html>
+{% load static %}
+<html lang="pt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}</title>    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>    
+    <link rel="stylesheet" href="{% static 'dashboard/home.css' %}">
+  </head>
+  <div>
+    <h1 class="titulo">Dashboard de Clientes</h1>
+
+ <div class="container">
+
+    <div class="card card-azul">
+        <h2>Novos</h2>
+        <h3> {{ chamados_novos }} </h3>
+    </div>
+
+    <div class="card card-amarelo">
+        <h2>Em Atendimento (Atribuído)</h2>
+        <h3> {{ chamados_EmAtendimentoAtribuido }} </h3>
+    </div>
+
+    <div class="card card-laranja">
+        <h2>Em Atendimento (Planejado)</h2>
+        <h3> {{ chamados_EmAtendimentoPlanejado }} </h3>
+    </div>
+
+    <div class="card card-verde">
+        <h2>Pendentes</h2>
+        <h3> {{ chamados_pendentes }} </h3>
+    </div>
+
+    <div class="card card-cinza">
+        <h2>Solucionados</h2>
+        <h3> {{ chamados_solucionados }} </h3>
+    </div>
+
+    <div class="card card-vermelho">
+        <h2>Fechados</h2>
+        <h3> {{ chamados_fechados }} </h3>
+    </div> 
+
+    <div class="card card-roxo">
+        <h2>Total</h2>
+        <h3> {{ total_chamados }} </h3>
+    </div>
+
+</div>  
+<form method="get">
+
+    <select name="cliente" onchange="this.form.submit()">
+
+        <option value="">Todos os clientes</option>
+
+        {% for item in lista_clientes %}
+
+            <option
+                value="{{ item.cliente }}"
+                {% if cliente_selecionado == item.cliente %}selected{% endif %}
+            >
+                {{ item.cliente }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+</form>
+<table>
+    <tr>
+        <th>Cliente</th>
+        <th>Chamados</th>
+    </tr>
+
+    {% for cliente, total in lista_clientes %}
+        <tr>
+            <td>{{ cliente }}</td>
+            <td>{{ total }}</td>
+        </tr>
+    {% endfor %}
+</table>
+
+</html>

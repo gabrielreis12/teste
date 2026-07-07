@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="pt-br">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Dashboard GLPI</title>
+
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Bootstrap Icons -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- ChartJS -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="{% static 'dashboard/home.css' %}">
+
+    </head>
+
+    <body class="bg-light">
+
+    <div class="container-fluid p-4">
+
+        <!-- ====================================================== -->
+        <!-- TÍTULO -->
+        <!-- ====================================================== -->
+
+        <div class="row mb-4">
+
+            <div class="col-md-8">
+
+                <h2 class="fw-bold">
+
+                    <i class="bi bi-speedometer2"></i>
+
+                    Dashboard GLPI
+
+                </h2>
+
+                <small class="text-muted">
+
+                    Indicadores em tempo real
+
+                </small>
+
+            </div>
+
+            <div class="col-md-4 text-end">
+
+                <form method="GET">
+
+                    <select name="cliente">
+
+                        <option value="">Todos os clientes</option>
+
+                            {% for cliente, total in lista_clientes %}
+
+                            <option
+                                value="{{ cliente }}"
+                                {% if cliente == cliente_selecionado %}selected{% endif %}
+                            >
+                                {{ cliente }} ({{ total }})
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+                    <select name="ano">
+
+                        <option value="">Todos os anos</option>
+
+                            {% for ano in lista_anos %}
+
+                            <option
+                                value="{{ ano }}"
+                                {% if ano == ano_selecionado %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ ano }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <select name="mes">
+
+                        <option value="">Todos os meses</option>
+
+                            {% for numero, nome in lista_meses.items %}
+
+                                <option
+                                    value="{{ numero }}"
+                                    {% if numero|stringformat:"s" == mes_selecionado %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ nome }}
+                                </option>
+
+                            {% endfor %}
+
+                    </select>
+
+                    <button>
+
+                        Filtrar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- CARDS -->
+        <!-- ====================================================== -->
+
+        <div class="row g-3">
+
+        <!-- Novos -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted">
+                                Novos
+                            </small>
+                            <h2>
+                                {{ chamados_novos }}
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-envelope-plus fs-1 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Em Atendimento -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted">
+                                Em Atendimento
+                            </small>
+                            <h2>
+                                {{ chamados_EmAtendimentoAtribuido }}
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-tools fs-1 text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Planejados -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted">
+                                Planejados
+                            </small>
+                            <h2>
+                                {{ chamados_EmAtendimentoPlanejado }}
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-calendar-event fs-1 text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Pendentes -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted">
+                                Pendentes
+                            </small>
+                            <h2>
+                                {{ chamados_pendentes }}
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-clock-history fs-1 text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Solucionados -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted">
+                                Solucionados
+                            </small>
+                            <h2>
+                                {{ chamados_solucionados }}
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-check-circle fs-1 text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Fechados -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted">
+                                Fechados
+                            </small>
+                            <h2>
+                                {{ chamados_fechados }}
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-lock fs-1 text-secondary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total de Chamados -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <small class="text-muted">
+                                Total de Chamados
+                            </small>
+
+                            <h2 class="mb-0">
+                                {{ total_chamados }}
+                            </h2>
+
+                        </div>
+
+
+                        <i class="bi bi-ticket-perforated fs-1 text-primary"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- Índice de Solução -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+
+                        <div class="w-100">
+
+                            <small class="text-muted">
+                                Índice de Solução
+                            </small>
+
+
+                            <h2 class="mb-2">
+                                {{ indice_solucao }}%
+                            </h2>
+
+
+                            <div class="progress" style="height:8px;">
+
+                                <div class="progress-bar bg-success"
+                                    role="progressbar"
+                                    style="width: {{ indice_solucao }}%;">
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <i class="bi bi-check-circle fs-1 text-success ms-3"></i>
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+       
+
+        <!-- Tempo em Atendimento -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted">
+                                Horas em atendimento
+                            </small>
+
+                            <h2>
+                                {{ total_horas_atendimento }}h
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-smartwatch fs-1 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tempo em Atendimento Presencial -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted">
+                                Taxa de Atendimento Presencial
+                            </small>
+
+                            <h2>
+                                {{ taxa_atendimento_presencial }}
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-building fs-1 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tempo em Atendimento remoto -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted">
+                                Taxa de Atemdimento remoto
+                            </small>
+
+                            <h2>
+                                {{ taxa_atendimento_remoto }}
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-house fs-1 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+         <!-- Tempo Médio -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        
+                        <div>
+                            <small class="text-muted">
+                                Tempo Médio de Solução 
+                            </small>
+
+                            <h2>
+                                {{ tempo_medio }}h
+                            </h2>
+                        </div>
+
+                        <i class="bi bi-hourglass-split fs-1 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTINUA NA PARTE 2 -->
+         <!-- ====================================================== -->
+    <!-- GRÁFICOS -->
+    <!-- ====================================================== -->
+
+    <div class="row mt-4">
+
+        <!-- Gráfico de Barras -->
+        <div class="col-lg-8 mb-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="bi bi-bar-chart-fill"></i>
+
+                        Chamados por Status
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="graficoStatus" height="120"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Gráfico Pizza -->
+        <div class="col-lg-4 mb-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="bi bi-pie-chart-fill"></i>
+
+                        Distribuição
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="graficoPizza"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ====================================================== -->
+    <!-- TOP CLIENTES -->
+    <!-- ====================================================== -->
+
+    <div class="row">
+
+        <div class="col-lg-5">
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-header bg-white">
+
+                    <h5>
+
+                        <i class="bi bi-trophy-fill text-warning"></i>
+
+                        Top 10 Clientes
+
+                    </h5>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped table-hover mb-0">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Cliente</th>
+
+                                <th class="text-center">
+
+                                    Chamados
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for cliente, total in top_clientes %}
+
+                            <tr>
+
+                                <td>
+                                    {{ cliente }}
+                                </td>
+
+                                <td class="text-center">
+
+                                    <span class="badge bg-primary">
+
+                                        {{ total }}
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="2">
+
+                                    Nenhum cliente encontrado.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    <div class="col-lg-5">
+
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header bg-white">
+
+                <h5>
+                    <i class="bi bi-trophy-fill text-warning"></i>
+                    Top 10 Atendentes (por hora trabalhadas)
+                </h5>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table id="tabelaTecnicosHoras" class="table table-striped table-hover mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Técnico</th>
+                            <th class="text-center">Horas</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for tecnico, horas in top_tecnicos_horas %}
+                        <tr>
+                            <td>{{ tecnico }}</td>
+                            <td class="text-center">
+                                <span class="badge bg-primary">
+                                    {{ horas|floatformat:2 }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2">Nenhum técnico encontrado.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-5">
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-header bg-white">
+
+                    <h5>
+
+                        <i class="bi bi-trophy-fill text-warning"></i>
+
+                        Top 10 Atendentes (por chamado)
+
+                    </h5>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped table-hover mb-0">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Atendentes</th>
+
+                                <th class="text-center">
+
+                                    Chamados
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for atendente, total in top_atendentes %}
+
+                            <tr>
+
+                                <td>
+                                    {{ atendente }}
+                                </td>
+
+                                <td class="text-center">
+
+                                    <span class="badge bg-primary">
+
+                                        {{ total }}
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="2">
+
+                                    Nenhum cliente encontrado.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+        <!-- ====================================================== -->
+        <!-- ÚLTIMOS CHAMADOS -->
+        <!-- ====================================================== -->
+       
+        <div class="col-12">
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-header bg-white">
+
+                    <h5>
+
+                        <i class="bi bi-ticket-detailed"></i>
+
+                        Últimos Chamados
+
+                    </h5>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table id="tabelaChamados" class="table table-hover">     
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Título</th>
+
+                                <th>Cliente</th>
+
+                                <th>Status</th>
+
+                                <th>Data de Abertura</th>
+
+                                <th>Atendente</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        {% for ticket in tickets|slice:":100" %}
+
+                        <tr>
+
+                            <td>
+                                {{ ticket.id }}
+                            </td>
+
+                            <td>
+                                {{ ticket.titulo|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ ticket.cliente }}
+                            </td>
+
+                            <td>
+                                {{ ticket.status }}
+                            </td>
+
+                            <td>
+                                {{ ticket.data }}
+                            </td>
+
+                            <td>
+                                {{ ticket.atendente }}
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="6">
+                                Nenhum chamado encontrado.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+                                <!-- CSS do DataTables -->
+                                <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+
+                                <!-- JS do DataTables -->
+                                <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                                <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+                                <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+                                
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ====================================================== -->
+<!-- INDICADORES AVANÇADOS -->
+<!-- ====================================================== -->
+    <script>
+            $(document).ready(function() {
+                if ($.fn.DataTable.isDataTable('#tabelaChamados')) {
+                    $('#tabelaChamados').DataTable().destroy();
+                }
+
+                $('#tabelaChamados').DataTable({
+                    "order": [[0, "desc"]], // ordena inicialmente pela coluna ID
+                    "paging": true,        // remove paginação
+                    "info": true,          // remove texto "Mostrando X de Y"
+                    "language": {
+                        "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/pt-BR.json"
+                    }
+                });
+            });
+    </script>
+    <script>
+        $(document).ready(function() {
+            // Top Clientes
+            $('#tabelaClientes').DataTable({
+                "order": [[1, "desc"]], // ordena pela segunda coluna (Chamados)
+                "paging": true,
+                "info": false,
+                "searching": false,     // remove o campo de busc
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/pt-BR.json"
+                }
+            });
+
+            // Top Atendentes
+            $('#tabelaAtendentes').DataTable({
+                "order": [[1, "desc"]], // ordena pela segunda coluna (Chamados)
+                "paging": true,
+                "info": false,
+                "searching": false,     // remove o campo de busc
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/pt-BR.json"
+                }
+            });
+
+            // Top Técnicos por Horas
+            $('#tabelaTecnicosHoras').DataTable({
+                "order": [[1, "desc"]], // ordena pela segunda coluna (Horas)
+                "paging": true,
+                "info": false,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/pt-BR.json"
+                }
+            });
+        });
+    </script>
+
+
+<script>
+
+const graficoStatus = document.getElementById('graficoStatus');
+
+if(graficoStatus){
+
+new Chart(graficoStatus,{
+
+type:'bar',
+
+data:{
+
+labels:[
+
+'Novos',
+
+'Atribuídos',
+
+'Planejados',
+
+'Pendentes',
+
+'Solucionados',
+
+'Fechados'
+
+],
+
+datasets:[{
+
+label:'Chamados',
+
+data:[
+
+{{ chamados_novos }},
+
+{{ chamados_EmAtendimentoAtribuido }},
+
+{{ chamados_EmAtendimentoPlanejado }},
+
+{{ chamados_pendentes }},
+
+{{ chamados_solucionados }},
+
+{{ chamados_fechados }}
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+display:false
+
+}
+
+}
+
+}
+
+});
+
+}
+
+const graficoPizza=document.getElementById('graficoPizza');
+
+if(graficoPizza){
+
+new Chart(graficoPizza,{
+
+type:'pie',
+
+data:{
+
+labels:[
+
+'Novos',
+
+'Atribuídos',
+
+'Planejados',
+
+'Pendentes',
+
+'Solucionados',
+
+'Fechados'
+
+],
+
+datasets:[{
+
+data:[
+
+{{ chamados_novos }},
+
+{{ chamados_EmAtendimentoAtribuido }},
+
+{{ chamados_EmAtendimentoPlanejado }},
+
+{{ chamados_pendentes }},
+
+{{ chamados_solucionados }},
+
+{{ chamados_fechados }}
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>
