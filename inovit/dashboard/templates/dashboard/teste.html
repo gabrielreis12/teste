@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Inovit</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, sans-serif;
+}
+
+body{
+display:flex;
+height:100vh;
+background:#f5f7fa;
+}
+
+/* MENU */
+
+.sidebar{
+width:220px;
+background:white;
+border-right:1px solid #e4e4e4;
+padding:20px;
+}
+
+.logo{
+margin-bottom:40px;
+}
+
+.logo img{
+width:100px;
+}
+
+.menu{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.item-menu{
+display:flex;
+align-items:center;
+gap:10px;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+.item-menu:hover{
+background:#eef9fd;
+}
+
+/* CONTEÚDO */
+
+.content{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+
+.header{
+
+height:70px;
+background:white;
+border-bottom:1px solid #e4e4e4;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:0 30px;
+
+}
+
+.user{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+/* ÁREA PRINCIPAL */
+
+.main{
+
+padding:30px;
+flex:1;
+
+}
+
+.area-dashboard{
+
+background:white;
+height:100%;
+border-radius:15px;
+
+border:1px dashed #d4d4d4;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:#999;
+font-size:18px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<h2>inovit</h2>
+
+</div>
+
+<div class="menu">
+
+<div class="item-menu active">
+🏠 Dashboard
+</div>
+
+<div class="item-menu">
+📈 Evolução
+</div>
+
+<div class="item-menu">
+📊 Performance
+</div>
+
+<div class="item-menu">
+🎧 Atendimento
+</div>
+
+<div class="item-menu">
+👥 Técnicos
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CONTEÚDO -->
+
+<div class="content">
+
+<div class="header">
+
+<h3>Dashboard</h3>
+
+<div class="user">
+
+
+</div>
+
+</div>
+
+
+<div class="main">
+
+
+</div>
+
+</div>
+
+</body>
+
+</html>
